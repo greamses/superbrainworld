@@ -1,0 +1,382 @@
+{
+  // ==================================================================================
+  //  1. IMPORTS
+  // ==================================================================================
+
+  "Import React": {
+    "prefix": "imr",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "import React from 'react';"
+    ],
+    "description": "Import React"
+  },
+  "Import React & Hooks": {
+    "prefix": "imrh",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "import React, { useState, useEffect } from 'react';"
+    ],
+    "description": "Import React, useState, useEffect"
+  },
+
+  // ==================================================================================
+  //  2. STANDARD FUNCTION COMPONENTS (Name = Filename)
+  // ==================================================================================
+
+  "React Function Component (Default Export)": {
+    "prefix": "rfce",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "import React from 'react';",
+      "",
+      "function ${1:${TM_FILENAME_BASE}}() {",
+      "  return (",
+      "    <div className=\"${2}\">",
+      "      ${0:content}",
+      "    </div>",
+      "  );",
+      "}",
+      "",
+      "export default ${1:${TM_FILENAME_BASE}};"
+    ],
+    "description": "Standard function component named after file"
+  },
+  "React Function Component (Inline Export)": {
+    "prefix": "rfc",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "import React from 'react';",
+      "",
+      "export default function ${1:${TM_FILENAME_BASE}}() {",
+      "  return (",
+      "    <div className=\"${2}\">",
+      "      ${0:content}",
+      "    </div>",
+      "  );",
+      "}",
+    ],
+    "description": "Inline default export function named after file"
+  },
+  "React Function Component (Named Export)": {
+    "prefix": "rfne",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "import React from 'react';",
+      "",
+      "export function ${1:${TM_FILENAME_BASE}}() {",
+      "  return (",
+      "    <div className=\"${2}\">",
+      "      ${0:content}",
+      "    </div>",
+      "  );",
+      "}"
+    ],
+    "description": "Named export function named after file"
+  },
+  "React Function Component with Props": {
+    "prefix": "rfcp",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "import React from 'react';",
+      "",
+      "export default function ${1:${TM_FILENAME_BASE}}({ ${2:propName} }) {",
+      "  return (",
+      "    <div className=\"${3}\">",
+      "      {${2:propName}}",
+      "    </div>",
+      "  );",
+      "}"
+    ],
+    "description": "Function component with prop destructuring"
+  },
+
+  // ==================================================================================
+  //  3. ARROW FUNCTION COMPONENTS (Name = Filename)
+  // ==================================================================================
+
+  "React Arrow Function (Explicit Return)": {
+    "prefix": "rafce",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "import React from 'react';",
+      "",
+      "const ${1:${TM_FILENAME_BASE}} = () => {",
+      "  return (",
+      "    <div className=\"${2}\">",
+      "      ${0:content}",
+      "    </div>",
+      "  );",
+      "};",
+      "",
+      "export default ${1:${TM_FILENAME_BASE}};"
+    ],
+    "description": "Arrow function named after file"
+  },
+  "React Arrow Function (Implicit Return)": {
+    "prefix": "rafc",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "import React from 'react';",
+      "",
+      "const ${1:${TM_FILENAME_BASE}} = () => (",
+      "  <div className=\"${2}\">",
+      "    ${0:content}",
+      "  </div>",
+      ");",
+      "",
+      "export default ${1:${TM_FILENAME_BASE}};"
+    ],
+    "description": "Concise arrow function named after file"
+  },
+
+  // ==================================================================================
+  //  4. REACT HOOKS
+  // ==================================================================================
+
+  "useState": {
+    "prefix": "us",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "const [${1:state}, set${1/(.*)/${1:/capitalize}/}] = useState(${2:initialValue});"
+    ],
+    "description": "useState with auto-capitalized setter"
+  },
+  "useEffect": {
+    "prefix": "ue",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "useEffect(() => {",
+      "  ${1:console.log('Effect ran');}",
+      "}, [${2:dependencies}]);"
+    ],
+    "description": "Basic useEffect"
+  },
+  "useEffect (Cleanup)": {
+    "prefix": "uec",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "useEffect(() => {",
+      "  ${1:// Setup}",
+      "",
+      "  return () => {",
+      "    ${2:// Cleanup}",
+      "  };",
+      "}, [${3:dependencies}]);"
+    ],
+    "description": "useEffect with cleanup"
+  },
+  "useContext Pattern": {
+    "prefix": "rcp",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "import React, { createContext, useContext, useState } from 'react';",
+      "",
+      "const ${1:${TM_FILENAME_BASE}}Context = createContext();",
+      "",
+      "export function ${1:${TM_FILENAME_BASE}}Provider({ children }) {",
+      "  const [value, setValue] = useState(null);",
+      "",
+      "  return (",
+      "    <${1:${TM_FILENAME_BASE}}Context.Provider value={{ value, setValue }}>",
+      "      {children}",
+      "    </${1:${TM_FILENAME_BASE}}Context.Provider>",
+      "  );",
+      "}",
+      "",
+      "export function use${1:${TM_FILENAME_BASE}}() {",
+      "  const context = useContext(${1:${TM_FILENAME_BASE}}Context);",
+      "  if (!context) throw new Error('use${1:${TM_FILENAME_BASE}} must be used within a ${1:${TM_FILENAME_BASE}}Provider');",
+      "  return context;",
+      "}"
+    ],
+    "description": "Context Provider + Hook named after file"
+  },
+  "Custom Hook Template": {
+    "prefix": "uch",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "import { useState, useEffect } from 'react';",
+      "",
+      "export default function use${1:${TM_FILENAME_BASE}}(${2:params}) {",
+      "  const [data, setData] = useState(null);",
+      "",
+      "  useEffect(() => {",
+      "    // Logic here",
+      "  }, [${2:params}]);",
+      "",
+      "  return data;",
+      "}"
+    ],
+    "description": "Custom hook template named after file"
+  },
+
+  // ==================================================================================
+  //  5. TAILWIND CSS UTILITIES
+  // ==================================================================================
+
+  "Tailwind ClassName": {
+    "prefix": "cn",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "className=\"$0\""
+    ],
+    "description": "className attribute"
+  },
+  "Tailwind Flex Center": {
+    "prefix": "twf",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "className=\"flex items-center justify-center\""
+    ],
+    "description": "Flexbox centering"
+  },
+  "Tailwind Flex Column": {
+    "prefix": "twcol",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "className=\"flex flex-col space-y-${1:4}\""
+    ],
+    "description": "Flex column with spacing"
+  },
+  "Tailwind Flex Between": {
+    "prefix": "twbet",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "className=\"flex items-center justify-between\""
+    ],
+    "description": "Flex row justify-between"
+  },
+  "Tailwind Grid": {
+    "prefix": "twgrid",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "className=\"grid grid-cols-1 md:grid-cols-${1:2} gap-${2:4}\""
+    ],
+    "description": "Responsive Grid Layout"
+  },
+  "Tailwind Screen Container": {
+    "prefix": "twscreen",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "className=\"min-h-screen w-full bg-${1:gray-100} flex flex-col\""
+    ],
+    "description": "Full screen page container"
+  },
+
+  // ==================================================================================
+  //  6. TAILWIND CSS LAYOUTS
+  // ==================================================================================
+
+  "Tailwind Holy Grail Layout": {
+    "prefix": "twholy",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "<div className=\"flex flex-col min-h-screen\">",
+      "  <header className=\"bg-white shadow p-4\">",
+      "    ${1:Header Content}",
+      "  </header>",
+      "",
+      "  <main className=\"flex-grow container mx-auto p-4\">",
+      "    ${0:Main Content}",
+      "  </main>",
+      "",
+      "  <footer className=\"bg-gray-800 text-white p-4 text-center\">",
+      "    ${2:Footer Content}",
+      "  </footer>",
+      "</div>"
+    ],
+    "description": "Header-Main-Footer layout"
+  },
+  "Tailwind Dashboard Shell": {
+    "prefix": "twdash",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "<div className=\"flex h-screen bg-gray-100\">",
+      "  {/* Sidebar */}",
+      "  <aside className=\"w-64 bg-white shadow-md hidden md:block\">",
+      "    <div className=\"p-6\">",
+      "      <h1 className=\"text-2xl font-bold text-gray-800\">${1:AppName}</h1>",
+      "    </div>",
+      "    <nav className=\"mt-6\">",
+      "      <a href=\"#\" className=\"block px-6 py-2 text-gray-600 hover:bg-gray-200 hover:text-gray-900\">Dashboard</a>",
+      "    </nav>",
+      "  </aside>",
+      "",
+      "  {/* Main Content */}",
+      "  <div className=\"flex-1 flex flex-col overflow-hidden\">",
+      "    <header className=\"flex items-center justify-between px-6 py-4 bg-white shadow-sm\">",
+      "      <h2 className=\"text-xl font-semibold text-gray-800\">${2:Page Title}</h2>",
+      "      <button className=\"px-4 py-2 text-white bg-blue-600 rounded hover:bg-blue-700\">Action</button>",
+      "    </header>",
+      "",
+      "    <main className=\"flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6\">",
+      "      ${0:Content}",
+      "    </main>",
+      "  </div>",
+      "</div>"
+    ],
+    "description": "Dashboard with Sidebar and Header"
+  },
+  "Tailwind Responsive Card Grid": {
+    "prefix": "twcards",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "<div className=\"grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6\">",
+      "  {/* Card 1 */}",
+      "  <div className=\"bg-white rounded-lg shadow hover:shadow-lg transition-shadow duration-300\">",
+      "    <div className=\"p-6\">",
+      "      <h3 className=\"text-lg font-bold mb-2\">${1:Card Title}</h3>",
+      "      <p className=\"text-gray-600\">${2:Card content...}</p>",
+      "    </div>",
+      "  </div>",
+      "  ${0}",
+      "</div>"
+    ],
+    "description": "Grid adapting 1-4 columns"
+  },
+  "Tailwind Masonry Layout": {
+    "prefix": "twmasonry",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "<div className=\"columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4\">",
+      "  <div className=\"break-inside-avoid bg-white p-4 rounded-lg shadow\">",
+      "    ${1:Item 1}",
+      "  </div>",
+      "  <div className=\"break-inside-avoid bg-white p-4 rounded-lg shadow\">",
+      "    ${2:Item 2}",
+      "  </div>",
+      "  ${0}",
+      "</div>"
+    ],
+    "description": "Masonry layout (Pinterest style)"
+  },
+  "Tailwind Centered Container": {
+    "prefix": "twcon",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "<div className=\"container mx-auto px-4 sm:px-6 lg:px-8\">",
+      "  ${0:content}",
+      "</div>"
+    ],
+    "description": "Container with padding"
+  },
+  "Tailwind Modal Overlay": {
+    "prefix": "twmodal",
+    "scope": "javascript,javascriptreact,typescript,typescriptreact",
+    "body": [
+      "<div className=\"fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm\">",
+      "  <div className=\"bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative\">",
+      "    <button className=\"absolute top-4 right-4 text-gray-400 hover:text-gray-600\">&times;</button>",
+      "    <h3 className=\"text-xl font-bold mb-4\">${1:Title}</h3>",
+      "    <p className=\"text-gray-600 mb-6\">${2:Description...}</p>",
+      "    <div className=\"flex justify-end gap-2\">",
+      "      <button className=\"px-4 py-2 text-gray-600 hover:bg-gray-100 rounded\">Cancel</button>",
+      "      <button className=\"px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700\">Confirm</button>",
+      "    </div>",
+      "  </div>",
+      "</div>"
+    ],
+    "description": "Centered Modal with Backdrop"
+  }
+}
